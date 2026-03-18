@@ -16,7 +16,15 @@ const config = {
   mode: "development",
   devtool: false,
   entry: {
-    main: "./src/index",
+    main: "./src/index.js",
+  },
+  devServer: {
+    static: isRunningRspack
+      ? path.resolve(__dirname, "rspack-dist")
+      : path.resolve(__dirname, "webpack-dist"),
+    devMiddleware: {
+      writeToDisk: true,
+    },
   },
   plugins: [new HtmlWebpackPlugin()],
   output: {
